@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESPA - Регистрация</title>
+    <link rel="stylesheet" href="/static/styles/log-reg-form.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="wrapper">
+        <form method="POST" action="/register">
+            <h1>Регистрация</h1>
+
+            <div class="input-box">
+                <input type="text" name="username" placeholder="Имя пользователя" required>
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password" placeholder="Пароль" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password2" placeholder="Подтвердите пароль" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <button type="submit" class="btn">Зарегистрироваться</button>
+
+            <div class="register-link">
+                <p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+                <p><a href="/">На главную</a></p>
+            </div>
+
+            <!-- Сообщение об ошибке -->
+            <div id="error-message" style="color: red; margin-top: 10px; display: none;"></div>
+        </form>
+    </div>
+
+    <script>
+        // Показываем ошибки, если они есть в URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            if (error) {
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = decodeURIComponent(error);
+                errorDiv.style.display = 'block';
+
+                // Убираем ошибку из URL через 5 секунд
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }, 5000);
+            }
+        });
+
+        // Валидация паролей перед отправкой
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const password = document.querySelector('input[name="password"]').value;
+            const password2 = document.querySelector('input[name="password2"]').value;
+
+            if (password !== password2) {
+                e.preventDefault();
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = 'Пароли не совпадают!';
+                errorDiv.style.display = 'block';
+                return false;
+            }
+
+            if (password.length < 6) {
+                e.preventDefault();
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = 'Пароль должен быть не менее 6 символов!';
+                errorDiv.style.display = 'block';
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESPA</title>
+    <link rel="stylesheet" href="/static/styles/DespaTovar.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="nav-conteiner">
+        <nav>
+            <ul class="a1">
+                <li><a class="catalogg" href="/static/pages/DespaCatalog.html">каталог</a></li>
+                <li><a class="brands" href="/static/pages/DespaBrands.html">бренды</a></li>
+                <li><a class="OOO" href="/static/pages/DespaUs.html">о нас</a></li>
+            </ul>
+            
+            <div class="logo"><a href="/static/pages/DespaMain.html"><img src="/static/images/image 1.png" alt=""></a></div>
+            
+            <ul class="a2">
+                <li class="search">
+                    <input type="text" placeholder="Поиск...">
+                    <button class="search-button"><i class='bx bx-search' ></i></button>
+                </li>
+                <li><a href="/static/pages/login.html"><i class='bx bx-user'></i></a></li>
+                <li><a href="/static/pages/DespaCart.html"><i class='bx bx-shopping-bag' ></i></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main class="product-page">
+        <aside class="thumbnails">
+            <img src="/static/images/image12.png" alt="Вид сбоку 1" />
+            <img src="/static/images/image11.png" alt="Вид спереди и сзади" />
+            <img src="/static/images/image14.png" alt="Технический рисунок" />
+        </aside>
+
+        <section class="main-image-container">
+            <img src="/static/images/image13.png" alt="Основное изображение товара" class="main-image" />
+        </section>
+
+        <aside class="product-info">
+            <div class="product-title">
+                Худи UNKW STYLE
+                <div class="price">цена</div>
+            </div>
+
+            <div class="designer">
+                <img src="/static/images/logob.png" alt="UNKW DESINER" class="designer-img" />
+                <span class="designer-name">UNKW DESINER</span>
+            </div>
+
+            <label for="size-select" class="size-label">Размер</label>
+            <select id="size-select" name="size" class="size-select">
+                <option value="">Выберите размер</option>
+                <option value="XS">XS - Chest 36</option>
+                <option value="S" selected>S - Chest 38</option>
+                <option value="M">M - Chest 40</option>
+                <option value="L">L - Chest 42</option>
+                <option value="XL">XL - Chest 44</option>
+                <option value="2XL">2XL - Chest 46-48</option>
+            </select>
+
+            <button type="button" class="add-to-cart-btn">
+                добавить в корзину
+                <img src="/static/images/despa-premier.png" alt="Иконка корзины" class="cart-icon" />
+            </button>
+
+            <div class="product-details">
+                <div><strong>Материал</strong><span> 92% хлопок, 8% эластан</span></div>
+                <div><strong>Плотн.</strong><span> PuFF Интерлок</span></div>
+                <div><strong>Покрой</strong><span> Оверсайз-крой</span></div>
+                <div><strong>Пол</strong><span> Унисекс</span></div>
+                <div><strong>Цвет</strong><span> Коричневый</span></div>
+                <div><strong>Стиль</strong><span> Дебри</span></div>
+            </div>
+        </aside>
+    </main>
+
+    <section class="additional-section">
+        <h3>Дополнить образ</h3>
+        <div class="gallery">
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+        </div>
+    </section>
+
+    <section class="additional-section">
+        <h3>Вам могут понравиться</h3>
+        <div class="gallery">
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+            <div class="gallery-item"></div>
+        </div>
+    </section>

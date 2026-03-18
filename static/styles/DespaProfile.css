@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #d8d8d8;
+    scrollbar-width: none;
+}
+
+::-webkit-scrollbar { /* скрыл скролбар, чтобы ниче не съезжало */
+  width: 0;
+}
+
+.nav-conteiner {
+    background: linear-gradient(135deg, #1b1b1b, #525252);
+    padding: 15px 0;
+    position: relative;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.a1, .a2 {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    flex: 1;
+}
+
+.a1 {
+    justify-content: flex-start;
+}
+
+.a2 {
+    justify-content: flex-end;
+}
+
+.a1 li, .a2 li {
+    margin: 0 15px;
+}
+
+.a1 a {
+    text-decoration: none;
+    color: #dadada;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.a1 a:hover {
+    color: #fff;
+}
+
+.a2 i {
+    color: #dadada;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.a2 i:hover{
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.logo {
+    height: 40px;
+    position: absolute;
+    left: 51%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.logo img {
+    height: 25px;
+    margin: 7.5px 0;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    margin-right: 0px;
+}
+
+.search input {
+    margin-right: -23px;
+    border: 0;
+    width: 10px;
+    border-radius: 15px;
+    padding: 5px 15px;
+    outline: 0;
+    transition: 0.4s;
+    background: transparent;
+    color: #000;
+    position: relative;
+    z-index: 2;
+}
+
+.search input::placeholder {
+    color: transparent;
+}
+
+.search input:focus {
+    width: 200px;
+    padding: 5px 15px;
+    background: #fff;
+}
+
+.search button {
+    position: relative;
+    z-index: 1;
+    background-color: transparent;
+    outline: 0;
+    border: 0;
+}
+
+.a2 img {
+    height: 24px;
+    transition: opacity 0.3s;
+}
+
+.a2 img:hover {
+    opacity: 0.7;
+}
+.main {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 140px;
+    flex-wrap: wrap;
+    align-items: flex-start; /* Выравниваем элементы по верху */
+}
+
+.zakaz {
+    background-color: rgb(255, 253, 253);
+    width: 600px;
+    height: 130px; 
+    box-sizing: border-box;
+    margin-top: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 30px;
+    gap: 10px; /* Расстояние между иконкой и текстом */
+}
+
+.zakaz i {
+    font-size: 60px;
+    color: #333;
+    flex-shrink: 0;
+}
+
+.zakaz b {
+    font-size: 20px;
+    color: #333;
+    font-weight: 600;
+    margin: 0;
+}
+
+.cat {
+    background-color: rgb(255, 253, 253);
+    width: 250px;
+    height: 300px; 
+    box-sizing: border-box;
+    margin-top: 10px;
+    margin-left: 0; /* Убираем фиксированный отступ */
+    flex-shrink: 0;
+}
+
+.main2 {
+    margin-top: 10px;
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 140px;
+    flex-wrap: wrap;
+}
+
+.veshalka {
+    background-color: rgb(255, 253, 253);
+    width: 600px;
+    height: 220px; 
+    box-sizing: border-box;
+    margin-top: 10px;
+    flex-shrink: 0;
+}
+
+.nameme {
+    background-color: rgb(255, 253, 253);
+    width: 250px;
+    height: 130px; 
+    box-sizing: border-box;
+    margin-top: 20px;
+    margin-left: 0; 
+    flex-shrink: 0;
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    padding: 20px; 
+}
+
+.circle {
+    margin: 12px;
+    width: 90px;
+    height: 90px;
+    background-color: #d8d8d8;
+    border-radius: 50%;
+    border: 2px solid #333;
+    flex-shrink: 0; /* Запрещаем кругу сжиматься */
+}
+
+/* Медиа-запросы для адаптивности */
+@media (max-width: 1200px) {
+    .main, .main2 {
+        justify-content: center; /* Центрируем элементы */
+    }
+}
+
+@media (max-width: 900px) {
+    .zakaz, .veshalka {
+        width: 100%; /* На средних экранах занимают всю ширину */
+        max-width: 600px; /* Но не больше исходной ширины */
+    }
+    
+    .cat, .nameme {
+        width: calc(50% - 10px); /* Два элемента в строке */
+    }
+}
+
+@media (max-width: 768px) {
+    .main, .main2 {
+        flex-direction: column; /* Вертикальное расположение */
+        align-items: center; /* Центрируем элементы */
+    }
+    
+    .zakaz, .veshalka, .cat, .nameme {
+        width: 100%; /* На мобильных - полная ширина */
+        max-width: 500px; /* Ограничиваем максимальную ширину */
+        margin-left: 0; /* Убираем все отступы */
+    }
+    
+    .cat, .nameme {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main, .main2 {
+        padding: 0 10px; /* Меньшие отступы на маленьких экранах */
+        gap: 15px;
+    }
+    
+    .zakaz, .veshalka, .cat, .nameme {
+        max-width: 100%; /* Полная ширина контейнера */
+    }
+    
+    .circle {
+        margin-left: 10px; /* Уменьшаем отступы для маленьких экранов */
+        width: 70px;
+        height: 70px;
+    }
+}
+
+.nameme p  {
+    margin: 0;
+    font-size: 15px; 
+    color: #000000; 
+}
+
+.categories-list {
+    list-style: none;
+    padding: 0;
+    margin-left: 30px;
+    margin-top: 15px;
+}
+
+.categories-list li {
+    margin-bottom: 17px;
+    position: relative;
+}
+
+.categories-list a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: block;
+    padding: 5px 0 5px 15px; 
+    border-left: 3px solid transparent; 
+    margin-left: -15px; 
+}
+.categories-list li:hover {
+    color: #000000;
+    text-decoration: underline;
+    transition-duration: 0.5s ;
+}
+.categories-list li.active a {
+    color: #000000;
+    border-left-color: #000000; /* Черное подчеркивание слева */
+    font-weight: 500;
+}
+.a3 {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+.k3 {
+    margin-top: 20px;
+    display: inline-block;
+    background-color: #333;
+    color: white;
+    padding: 12px 30px;
+    font-size: 12px;
+    transition: background-color 0.3s;
+    cursor: pointer;
+}
+.veshalka i{
+    font-size: 60px;
+    margin-top: 30px;
+    margin-left: 270px;
+}
+.na{
+    margin-top: 20px;
+    color:#000;
+}

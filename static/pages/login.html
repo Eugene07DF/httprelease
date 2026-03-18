@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESPA - Вход</title>
+    <link rel="stylesheet" href="/static/styles/log-reg-form.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div class="wrapper">
+        <form method="POST" action="/login">
+            <h1>Вход</h1>
+
+            <div class="input-box">
+                <input type="text" name="username" placeholder="Имя пользователя" required>
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password" placeholder="Пароль" required>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+
+            <div class="remember">
+                <!-- ИСПРАВЛЕНО: добавлены name и value -->
+                <label><input type="checkbox" name="remember" value="true">Запомнить меня</label>
+                <a href="#">Забыли пароль?</a>
+            </div>
+
+            <button type="submit" class="btn">Войти</button>
+
+            <div class="register-link">
+                <p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+                <p><a href="/">На главную</a></p>
+            </div>
+
+            <!-- Сообщение об ошибке (будет показываться через JavaScript при необходимости) -->
+            <div id="error-message" style="color: red; margin-top: 10px; display: none;"></div>
+        </form>
+    </div>
+
+    <script>
+        // Показываем ошибки, если они есть в URL
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            if (error) {
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = decodeURIComponent(error);
+                errorDiv.style.display = 'block';
+
+                // Убираем ошибку из URL через 5 секунд
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
